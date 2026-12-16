@@ -17,7 +17,7 @@
 5. **History says this kind of run rarely continues.** For QBs since 2016, winning more comebacks than expected in one season tells you almost nothing about the next (correlation 0.04). That doesn't make his record less real. It means he has beaten the odds, and a fair projection is closer to the 18% model rate than to 43%.
 6. **The whole team made these comebacks, not just Caleb.** From the Bears' lowest point to the final whistle, his own dropbacks produced 32% of the win probability gained, against 41% for a typical comeback QB. The run game (24% v 14%), defensive stops (20% v 14%) and special teams (15% v 12%) did more than usual. The blocked field goal at Las Vegas was mostly special teams. At Philadelphia his dropbacks lost win probability and the run game won it. The two Green Bay games and the New York Giants game were about half or more Caleb.
 
-**Plain-language version:** the Bears under Caleb keep winning games they were expected to lose, and when they are behind late he passes as well as anyone. No QB has kept up this sort of comeback rate from one year to the next, and the defence, run game and kickers have done more of the work than usual. So celebrate it as beating the odds, but don't build next season's plan around it.
+**Plain-language version:** the Bears under Caleb keep winning games they were expected to lose, and when they are behind late he passes as well as anyone. No QB has kept up this sort of comeback rate from one year to the next, and the defense, run game and kickers have done more of the work than usual. So celebrate it as beating the odds, but don't build next season's plan around it.
 
 ![Comeback rates](outputs/comeback_rates.png)
 
@@ -27,7 +27,7 @@
 Some QBs have only 30 to 70 late, trailing dropbacks, and a few big plays can make their average look spectacular. The adjustment pulls each QB's average towards the league average, more strongly the fewer plays he has. It is the same idea as not crowning a hitter after one hot week. Caleb has 183 of these dropbacks, the 5th most of anyone, so his average holds up well, while QBs with small samples are pulled back harder. That is why he is 1st on the adjusted figure but 4th on the raw average (Bo Nix, Matthew Stafford and Brock Purdy are higher raw, on 111, 140 and 73 dropbacks). For Caleb this is good news: his number is one of the most trustworthy in the group, not one that has been propped up.
 
 ### Why one or two scores (1 to 16 points)
-The first version stopped at 8 points, which left out late drives when the Bears were down two scores. The cap is now 16, so those count. It stops there to keep out garbage time, where a defence protecting a big lead gives up easy yards. Win probability added already shrugs off most of that (a play barely moves the chance of winning when the game is gone), but EPA does not. The ranking barely depends on where the line sits (`outputs/late_deficit_cap_sensitivity.csv`):
+The first version stopped at 8 points, which left out late drives when the Bears were down two scores. The cap is now 16, so those count. It stops there to keep out garbage time, where a defense protecting a big lead gives up easy yards. Win probability added already shrugs off most of that (a play barely moves the chance of winning when the game is gone), but EPA does not. The ranking barely depends on where the line sits (`outputs/late_deficit_cap_sensitivity.csv`):
 
 | Deficit cap | Dropbacks | WPA rank (adjusted) | EPA rank (adjusted) |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Available: win probability for every snap from the nflfastR model, with and with
 | Credited QB | Most dropbacks from the lowest point onwards | Credits whoever led the comeback |
 | Late chance | Drive starting in Q4/OT, tied or down 1 to 16 | One- or two-score chances to take the lead |
 | Late, trailing dropback | QB dropback (passes, sacks, scrambles) in Q4/OT when down 1 to 16 | QB win probability added when behind late, without garbage time |
-| Swing source | Each snap's change in team win probability, credited to: QB dropbacks, runs and other offence, defence takeaways, other defence, special teams | Separates the QB from defence, kicking and opponent mistakes |
+| Swing source | Each snap's change in team win probability, credited to: QB dropbacks, runs and other offense, defense takeaways, other defense, special teams | Separates the QB from defense, kicking and opponent mistakes |
 
 Spread-adjusted win probability is the main version because it builds team and opponent strength into the baseline. A strong team down 7 is not credited with a "comeback" it was expected to make. Plain win probability gives the same answer for Caleb.
 
@@ -134,7 +134,7 @@ Eight wins after win probability fell below 30% with Caleb at QB: at LV, at WAS,
 
 - **Swing did not add up.** The published `vegas_wpa` summed to the actual swing only loosely (correlation 0.57). Fix: credit each snap with the change in the team's own win probability to the next snap, ending at the final result. Now exact.
 - **Timeouts were taking credit.** In nflfastR the win-probability move from a snap often shows up only on the following timeout row, so a 15-yard run and a walk-off field goal were credited to "other". Fix: drop rows with no team in possession.
-- **Blocked field goal booked as defence.** `special_teams_play` is not set on every kick. Fix: also use `play_type`.
+- **Blocked field goal booked as defense.** `special_teams_play` is not set on every kick. Fix: also use `play_type`.
 - **Overtime ordering.** `game_seconds_remaining` restarts in OT, so plays are ordered by `play_id`.
 
 ## How to run
@@ -161,7 +161,7 @@ Feature code is in `R/features.R` (pure functions, 70 tests in `tests/testthat/t
 
 - **Small samples.** 12 to 16 comeback chances and 183 late, trailing dropbacks. One or two games either way changes the rates a lot, which is exactly why the beat-the-odds chance and the sample-size adjustment are shown.
 - **The model is the yardstick.** "Model expected" assumes nflfastR win probability is well calibrated in late, low-probability spots. If it is off there, it is off for every QB, so the comparison still holds.
-- **"QB dropbacks" is not pure QB.** It includes the line, receivers and play calls. Caleb's designed runs count as other offence, which slightly understates his share.
+- **"QB dropbacks" is not pure QB.** It includes the line, receivers and play calls. Caleb's designed runs count as other offense, which slightly understates his share.
 - **Team context is only partly removed.** The spread accounts for team and opponent strength before kick-off, not injuries or in-game changes.
 - **Playoffs are included** (one Bears comeback). 2026 is a partial season.
 

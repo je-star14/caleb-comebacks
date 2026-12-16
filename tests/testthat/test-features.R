@@ -115,14 +115,14 @@ test_that("is_late_trailing needs Q4/OT, a deficit of up to 16 and a dropback", 
                c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE))
 })
 
-test_that("swing_source splits credit between QB, other offence, defence and special teams", {
+test_that("swing_source splits credit between QB, other offense, defense and special teams", {
   s <- swing_source(has_ball = c(TRUE, TRUE, TRUE, FALSE, TRUE, FALSE),
                     special_teams_play = c(0, 0, 0, 0, 1, 0),
                     qb_dropback = c(1, 0, 1, 0, 0, 0),
                     play_qb_id = c("Q", "R", "X", NA, NA, NA),
                     credited_qb = "Q",
                     posteam = c("CHI", "CHI", "CHI", "GB", "CHI", NA))
-  expect_equal(s, c("qb_dropbacks", "other_offence", "other_offence", "defence",
+  expect_equal(s, c("qb_dropbacks", "other_offense", "other_offense", "defense",
                     "special_teams", "other"))
 })
 
@@ -130,7 +130,7 @@ test_that("swing_source counts a field goal as special teams even without the fl
   s <- swing_source(has_ball = c(FALSE, FALSE), special_teams_play = c(0, NA),
                     qb_dropback = c(0, 0), play_qb_id = NA, credited_qb = "Q",
                     posteam = c("LV", "LV"), play_type = c("field_goal", "pass"))
-  expect_equal(s, c("special_teams", "defence"))
+  expect_equal(s, c("special_teams", "defense"))
 })
 
 test_that("fit_beta_binom recovers a known mean and a large prior when there is no spread", {

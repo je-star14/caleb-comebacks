@@ -9,7 +9,7 @@
 #
 #   QB          the QB's lasting level when trailing late
 #   QB-season   how far he moves from that level in a given season
-#   team-season the rest of the offence that year (line, receivers, play calls)
+#   team-season the rest of the offense that year (line, receivers, play calls)
 #   season      league-wide drift
 #
 # Fitted with Stan via brms + cmdstanr (NUTS, 4 chains x 2 threads, within-chain parallelism) on every

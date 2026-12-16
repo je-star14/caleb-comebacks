@@ -1,7 +1,7 @@
 # Who produced the win-probability swing in each comeback? From the team's lowest (spread-adjusted)
 # WP to the final whistle, each play's change in team WP is credited to: the credited QB's dropbacks,
-# other offence (designed runs, other passers), defence takeaways (opponent drives ending in a
-# turnover), other defence (stops, opponent mistakes short of a turnover), special teams (both sides),
+# other offense (designed runs, other passers), defense takeaways (opponent drives ending in a
+# turnover), other defense (stops, opponent mistakes short of a turnover), special teams (both sides),
 # and other (timeouts, end of quarter). Shares sum to 1 per game by construction.
 
 source(file.path("R", "analysis_helpers.R"))
@@ -15,7 +15,7 @@ by_src <- sw[, .(dwp = sum(team_dwp)), by = .(game_id, team, comeback_qb, season
 tot <- by_src[, .(total = sum(dwp)), by = .(game_id, team)]
 by_src <- merge(by_src, tot, by = c("game_id", "team"))
 by_src[, share := dwp / total]
-sources <- c("qb_dropbacks", "other_offence", "defence_takeaways", "defence_other", "special_teams", "other")
+sources <- c("qb_dropbacks", "other_offense", "defense_takeaways", "defense_other", "special_teams", "other")
 full <- CJ(gt = unique(paste(by_src$game_id, by_src$team)), source = sources)
 full[, c("game_id", "team") := tstrsplit(gt, " ")]
 by_src <- merge(full[, .(game_id, team, source)], by_src, by = c("game_id", "team", "source"), all.x = TRUE)
@@ -53,8 +53,8 @@ setorder(bears, season, week)
 fwrite(bears, file.path(OUT, "bears_comeback_swing.csv"))
 
 # Chart: stacked share of the swing per Bears comeback, with the league average on top.
-lab <- c(qb_dropbacks = "Caleb's dropbacks (QB for the league bar)", other_offence = "Other offence (runs etc)",
-         defence_takeaways = "Defence: takeaways", defence_other = "Defence: other stops",
+lab <- c(qb_dropbacks = "Caleb's dropbacks (QB for the league bar)", other_offense = "Other offense (runs etc)",
+         defense_takeaways = "Defense: takeaways", defense_other = "Defense: other stops",
          special_teams = "Special teams", other = "Other")
 bears <- merge(bears, team_games[team == "CHI", .(game_id, is_home)], by = "game_id")
 bears[, game := sprintf("%d wk %d%s %s %s, %d-%d (low %s)", season, week,
@@ -75,6 +75,6 @@ p <- ggplot(gl, aes(share, game, fill = src_lab)) +
   labs(title = "Where each Bears comeback came from",
        subtitle = "Share of the win-probability gain from the Bears' lowest point to the final whistle.\nBars past 100% are offset by plays that cost WP (left of zero).",
        x = "Share of the WP gain", y = NULL,
-       caption = "Spread-adjusted WP. Comebacks = wins after WP fell below 30%. Defence takeaways = opponent drives ending in a turnover.") +
+       caption = "Spread-adjusted WP. Comebacks = wins after WP fell below 30%. Defense takeaways = opponent drives ending in a turnover.") +
   theme_proj() + theme(legend.position = "bottom") + guides(fill = guide_legend(nrow = 2))
 ggsave(file.path(OUT, "bears_swing_attribution.png"), p, width = 10, height = 6, dpi = 150)

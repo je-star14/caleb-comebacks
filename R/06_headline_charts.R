@@ -108,8 +108,8 @@ ggsave(file.path(OUT, "late_scatter.png"), p3, width = 9, height = 6.5, dpi = 15
 # ---- 4: pie of who produced the comebacks ---------------------------------------------------
 sh <- fread(file.path(OUT, "swing_shares.csv"))
 sh <- melt(sh, id.vars = "source", variable.name = "group", value.name = "share")[source != "other"]
-labs_src <- c(qb_dropbacks = "QB dropbacks", other_offence = "Runs and other offence",
-              defence_takeaways = "Defence: takeaways", defence_other = "Defence: other stops",
+labs_src <- c(qb_dropbacks = "QB dropbacks", other_offense = "Runs and other offense",
+              defense_takeaways = "Defense: takeaways", defense_other = "Defense: other stops",
               special_teams = "Special teams")
 sh[, src := factor(labs_src[source], labs_src)]
 sh[, group := factor(fifelse(grepl("Caleb", group), "Caleb Williams' 8 comebacks, 2025-26",
@@ -124,7 +124,7 @@ p4 <- ggplot(sh, aes(x = 1, y = share, fill = src)) +
   facet_wrap(~group) +
   scale_fill_manual(values = setNames(c(COL_CALEB, COL_ALT, "#00b894", "#d28e05", "#e24d8b"), labs_src), name = NULL) +
   labs(title = "Who made the comebacks?",
-       subtitle = "Share of the win probability gained from the team's lowest point to the final whistle.\nCaleb's own dropbacks did less of the work than a typical comeback QB; the run game, defence and kicking units did more.",
+       subtitle = "Share of the win probability gained from the team's lowest point to the final whistle.\nCaleb's own dropbacks did less of the work than a typical comeback QB; the run game, defense and kicking units did more.",
        caption = "Comebacks = wins after spread-adjusted win probability fell below 30%. Takeaways = opponent drives ending in a turnover.") +
   theme_void(base_size = 11) +
   theme(plot.title = element_text(face = "bold", colour = COL_TEXT), plot.subtitle = element_text(colour = "#666666"),

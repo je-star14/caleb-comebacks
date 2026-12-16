@@ -54,9 +54,9 @@ stopifnot(!anyDuplicated(team_games[, .(game_id, team)]))
 swing <- tp_v[idx >= min_idx]
 swing <- merge(swing, qbs[, .(game_id, team, comeback_qb)], by = c("game_id", "team"))
 swing[, source := swing_source(has_ball, special_teams_play, qb_dropback, qb_id, comeback_qb, posteam, play_type)]
-# Split defence into takeaways (opponent drive ends in a turnover) and everything else.
-swing[source == "defence" & fixed_drive_result %in% c("Turnover", "Opp touchdown"), source := "defence_takeaways"]
-swing[source == "defence", source := "defence_other"]
+# Split defense into takeaways (opponent drive ends in a turnover) and everything else.
+swing[source == "defense" & fixed_drive_result %in% c("Turnover", "Opp touchdown"), source := "defense_takeaways"]
+swing[source == "defense", source := "defense_other"]
 swing <- swing[, .(game_id, team, play_id, qtr, game_seconds_remaining, team_wp, team_wpa, team_dwp, source,
                    posteam, desc)]
 

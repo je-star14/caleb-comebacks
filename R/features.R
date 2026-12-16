@@ -103,9 +103,9 @@ comeback_qb <- function(qb_id, is_dropback, after_min) {
 # --------------------------------------------------------------------------------------------
 
 #' Classify a drive. A 4th-quarter / overtime opportunity is a drive that starts in Q4 or OT with
-#' the offence tied or trailing by up to `max_deficit` points (default 16: one or two scores). It is
-#' go-ahead if it ends in a TD or FG that leaves the offence ahead (score differential after the
-#' drive's last play > 0). A game-winning drive is a go-ahead drive in a game the offence went on to win.
+#' the offense tied or trailing by up to `max_deficit` points (default 16: one or two scores). It is
+#' go-ahead if it ends in a TD or FG that leaves the offense ahead (score differential after the
+#' drive's last play > 0). A game-winning drive is a go-ahead drive in a game the offense went on to win.
 late_drive_flags <- function(start_qtr, start_diff, end_diff, drive_result, team_win, max_deficit = 16) {
   opp <- !is.na(start_qtr) & start_qtr >= 4 & !is.na(start_diff) & start_diff <= 0 &
     start_diff >= -max_deficit
@@ -115,7 +115,7 @@ late_drive_flags <- function(start_qtr, start_diff, end_diff, drive_result, team
              gwd = go_ahead & !is.na(team_win) & team_win == 1)
 }
 
-#' Late-and-trailing dropback: Q4 or OT, offence behind by 1 to `max_deficit` points
+#' Late-and-trailing dropback: Q4 or OT, offense behind by 1 to `max_deficit` points
 #' (default 16: one or two scores). Use Inf for no cap.
 is_late_trailing <- function(qtr, score_differential, qb_dropback, max_deficit = 16) {
   !is.na(qtr) & qtr >= 4 & !is.na(score_differential) & score_differential < 0 &
@@ -128,8 +128,8 @@ is_late_trailing <- function(qtr, score_differential, qb_dropback, max_deficit =
 
 #' Label each play by who should get credit for the team's WPA:
 #' "special_teams", "qb_dropbacks" (team has ball, dropback by the credited QB),
-#' "other_offence" (team has ball, anything else: designed runs, other passers),
-#' "defence" (opponent has the ball: stops, takeaways, opponent mistakes), "other" (no posteam).
+#' "other_offense" (team has ball, anything else: designed runs, other passers),
+#' "defense" (opponent has the ball: stops, takeaways, opponent mistakes), "other" (no posteam).
 swing_source <- function(has_ball, special_teams_play, qb_dropback, play_qb_id, credited_qb,
                          posteam, play_type = NA_character_) {
   # special_teams_play is not always set (e.g. some blocked field goals), so play_type counts too.
@@ -138,9 +138,9 @@ swing_source <- function(has_ball, special_teams_play, qb_dropback, play_qb_id, 
   db <- !is.na(qb_dropback) & qb_dropback == 1 & !is.na(play_qb_id) & play_qb_id == credited_qb
   out <- rep("other", length(has_ball))
   hp <- !is.na(posteam) & posteam != ""
-  out[hp & has_ball] <- "other_offence"
+  out[hp & has_ball] <- "other_offense"
   out[hp & has_ball & db] <- "qb_dropbacks"
-  out[hp & !has_ball] <- "defence"
+  out[hp & !has_ball] <- "defense"
   out[st] <- "special_teams"
   out
 }
