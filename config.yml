@@ -1,0 +1,22 @@
+# Settings for the whole pipeline. Change a value here, not inside the scripts.
+# Read by R/config.R, which every script sources.
+default:
+  seasons:
+    first: 2016
+    last: 2026                  # 2026 is the season in progress
+  window: [2025, 2026]          # Caleb's seasons, the ones being ranked
+  wp_thresholds: [0.1, 0.2, 0.3] # win-probability lows that count as a comeback chance
+  comeback_low_wp: 0.3          # lowest win probability for the attribution comebacks
+  bootstrap_reps: 1000          # game-level bootstrap replicates for rank intervals
+  min_rank_opportunities: 5     # comeback chances in the window needed to be ranked
+  min_dropbacks_chart: 30       # late dropbacks needed to appear on the headline chart
+  bayes:
+    min_rank_dropbacks: 30      # late dropbacks in the window needed to be ranked
+    chains: 4
+    iter: 1500
+    warmup: 750
+    seed: 7
+  paths:
+    raw: data/raw
+    processed: data/processed
+    outputs: outputs

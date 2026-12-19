@@ -22,7 +22,8 @@
 source(file.path("R", "analysis_helpers.R"))
 suppressPackageStartupMessages(library(brms))
 options(brms.backend = "cmdstanr")
-MIN_RANK <- 30
+if (!requireNamespace("cmdstanr", quietly = TRUE)) stop("cmdstanr is needed: see How to run in the README")
+MIN_RANK <- BAYES$min_rank_dropbacks   # config.yml
 
 lt <- dropbacks[late_trailing == TRUE & !is.na(wpa)]
 lt[, `:=`(qb_season = paste(qb_id, season, sep = "_"), team_season = paste(team, season, sep = "_"))]
@@ -33,8 +34,8 @@ fit_metric <- function(col, label) {
   d[, y := get(col)]
   t0 <- Sys.time()
   fit <- brm(y ~ 1 + (1 | qb_id) + (1 | qb_season) + (1 | team_season) + (1 | season), data = d,
-             family = gaussian(), chains = 4, cores = 4, threads = threading(2), iter = 1500, warmup = 750,
-             seed = 7, refresh = 0, silent = 2)
+             family = gaussian(), chains = BAYES$chains, cores = BAYES$chains, threads = threading(2), iter = BAYES$iter,
+             warmup = BAYES$warmup, seed = BAYES$seed, refresh = 0, silent = 2)
   mins <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
   rh <- rhat(fit); ne <- neff_ratio(fit)
   cat(sprintf("\n%s: %d dropbacks, %.1f min, max Rhat %.3f, min n_eff ratio %.2f\n", label, nrow(d), mins,
