@@ -5,9 +5,8 @@
 # and other (timeouts, end of quarter). Shares sum to 1 per game by construction.
 
 source(file.path("R", "analysis_helpers.R"))
-swing <- readRDS(file.path("data", "processed", "swing.rds"))
+swing <- readRDS(file.path(PROC, "swing.rds"))
 
-LOW <- 0.3
 cbk <- team_games[team_win == 1 & min_wp < LOW, .(game_id, team, season, week, season_type, opp, min_wp,
                                                    comeback_qb, team_score, opp_score)]
 sw <- swing[cbk, on = .(game_id, team), nomatch = 0]

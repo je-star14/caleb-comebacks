@@ -7,12 +7,12 @@
 
 suppressPackageStartupMessages(library(data.table))
 source(file.path("R", "features.R"))
+source(file.path("R", "config.R"))   # THR, PBP_FILE, PROC from config.yml
 
-out <- file.path("data", "processed")
+out <- PROC
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
-pbp <- readRDS(file.path("data", "raw", "pbp_2016_2026.rds"))
+pbp <- readRDS(PBP_FILE)
 pbp <- pbp[season_type %in% c("REG", "POST")]
-THR <- c(0.1, 0.2, 0.3)
 
 # QB of record on each play: `id` is the passer, or the runner on scrambles and sacks.
 pbp[, qb_id := fifelse(!is.na(qb_dropback) & qb_dropback == 1, id, NA_character_)]

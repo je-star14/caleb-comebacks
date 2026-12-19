@@ -3,7 +3,8 @@
 
 steps <- c("fetch_data.R", "01_build.R", "02_comebacks.R", "03_repeatability.R",
            "04_attribution.R", "05_bears_charts.R", "06_headline_charts.R")
-if (file.exists(file.path("data", "raw", "pbp_2016_2026.rds"))) steps <- steps[-1]
+source(file.path("R", "config.R"))
+if (file.exists(PBP_FILE)) steps <- steps[-1]
 for (s in steps) {
   cat("\n==== ", s, " ====\n")
   t0 <- Sys.time()

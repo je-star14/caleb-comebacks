@@ -2,9 +2,9 @@
 # (wins after the Bears' spread-adjusted WP fell below 30%). One combined figure plus one file per game.
 
 source(file.path("R", "analysis_helpers.R"))
-pbp <- readRDS(file.path("data", "raw", "pbp_2016_2026.rds"))
+pbp <- readRDS(PBP_FILE)
 
-cb <- team_games[team == "CHI" & season %in% WINDOW & comeback_qb == CALEB & team_win == 1 & min_wp < 0.3][order(season, week)]
+cb <- team_games[team == "CHI" & season %in% WINDOW & comeback_qb == CALEB & team_win == 1 & min_wp < LOW][order(season, week)]
 tp <- team_perspective(pbp[game_id %in% cb$game_id], "vegas_home_wp", "vegas_wpa")[team == "CHI"]
 tp[, ot_len := fifelse(season_type == "POST" | season < 2017, 900, 600)]
 tp[, mins := game_elapsed(qtr, game_seconds_remaining, ot_len) / 60]

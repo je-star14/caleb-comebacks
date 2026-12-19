@@ -5,17 +5,14 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 source(file.path("R", "features.R"))
+source(file.path("R", "config.R"))   # WINDOW, THR, B, paths and thresholds from config.yml
 
-OUT <- "outputs"
 dir.create(OUT, showWarnings = FALSE)
-WINDOW <- 2025:2026
-THR <- c(0.1, 0.2, 0.3)
-B <- 1000
 
-team_games <- readRDS(file.path("data", "processed", "team_games.rds"))
-drives <- readRDS(file.path("data", "processed", "drives.rds"))
-dropbacks <- readRDS(file.path("data", "processed", "dropbacks.rds"))
-qb_names <- readRDS(file.path("data", "processed", "qb_names.rds"))
+team_games <- readRDS(file.path(PROC, "team_games.rds"))
+drives <- readRDS(file.path(PROC, "drives.rds"))
+dropbacks <- readRDS(file.path(PROC, "dropbacks.rds"))
+qb_names <- readRDS(file.path(PROC, "qb_names.rds"))
 
 # Caleb Williams: the QB with most Bears dropbacks in 2025-26.
 CALEB <- dropbacks[team == "CHI" & season %in% WINDOW, .N, by = qb_id][order(-N)]$qb_id[1]

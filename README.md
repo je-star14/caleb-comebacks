@@ -139,9 +139,10 @@ Eight wins after win probability fell below 30% with Caleb at QB: at LV, at WAS,
 
 ## How to run
 
-R 4.6 with `data.table`, `nflreadr`, `ggplot2`, `testthat`; the Bayesian scripts also need `brms` and `cmdstanr` (with CmdStan, which on Windows needs Rtools). Data is not stored in the repo: `R/fetch_data.R` downloads it from nflverse.
+R 4.6.1. `renv.lock` records the exact version of every package (CRAN, plus `cmdstanr` from the Stan R-universe). The Bayesian scripts also need CmdStan itself (`cmdstanr::install_cmdstan()`; on Windows it needs Rtools). Data is not stored in the repo: `R/fetch_data.R` downloads it from nflverse.
 
 ```
+Rscript -e "renv::restore()"            # once: installs the exact package versions
 Rscript R/run_all.R                      # everything, then the tests
 Rscript R/fetch_data.R                   # play-by-play 2016-2026 -> data/raw (skipped by run_all if present)
 Rscript R/01_build.R                     # team-games, drives, dropbacks, swing -> data/processed
@@ -155,7 +156,9 @@ Rscript R/08_bayes_chart.R              # chart: top 15 late QBs with 90% interv
 Rscript -e "testthat::test_dir('tests/testthat')"
 ```
 
-Feature code is in `R/features.R` (pure functions, 70 tests in `tests/testthat/test-features.R`). The pipeline takes about 3 minutes after the download. Outputs are in `outputs/`. The CSVs also hold game-level bootstrap intervals for anyone who wants them.
+Feature code is in `R/features.R` (pure functions, 70 tests in `tests/testthat/test-features.R`; 14 more in `test-config.R`). The pipeline takes about 3 minutes after the download. Outputs are in `outputs/`. The CSVs also hold game-level bootstrap intervals for anyone who wants them.
+
+**Settings** live in `config.yml`: seasons, the 2025-26 window, the win-probability thresholds, the bootstrap replicates, the ranking minimums, the Stan settings and the data and output folders. `R/config.R` reads it and every script gets its settings from there. The bootstrap seeds stay in each script, one per analysis. `tests/testthat/test-config.R` checks the file loads and its values make sense.
 
 ## Limitations
 

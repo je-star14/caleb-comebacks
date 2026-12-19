@@ -4,7 +4,7 @@
 # intervals for Caleb; rank intervals by resampling every QB's games.
 
 source(file.path("R", "analysis_helpers.R"))
-MIN_RANK <- 5          # opportunities in 2025-26 needed to be ranked
+MIN_RANK <- MIN_RANK_CHANCES   # opportunities in the window needed to be ranked (config.yml)
 
 # ---- Generic binomial metric ----------------------------------------------------------------
 # opp: one row per opportunity with qb, game_id, season, num (0/1 success), den (1), exp (optional)

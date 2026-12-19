@@ -7,11 +7,12 @@ suppressPackageStartupMessages({
   library(data.table)
 })
 source(file.path("R", "features.R"))
+source(file.path("R", "config.R"))
 
-raw_dir <- file.path("data", "raw")
+raw_dir <- RAW
 dir.create(raw_dir, recursive = TRUE, showWarnings = FALSE)
 
-pbp <- rbindlist(lapply(2016:2026, function(s) {
+pbp <- rbindlist(lapply(SEASONS, function(s) {
   d <- as.data.table(load_pbp(s))
   miss <- setdiff(PBP_COLS, names(d))
   if (length(miss)) cat(s, "missing columns:", paste(miss, collapse = ", "), "\n")
@@ -19,6 +20,6 @@ pbp <- rbindlist(lapply(2016:2026, function(s) {
   d[, intersect(PBP_COLS, names(d)), with = FALSE]
 }), fill = TRUE)
 
-saveRDS(pbp, file.path(raw_dir, "pbp_2016_2026.rds"))
+saveRDS(pbp, PBP_FILE)
 cat("Saved", nrow(pbp), "plays,", uniqueN(pbp$game_id), "games\n")
 print(pbp[, .(games = uniqueN(game_id), max_week = max(week)), by = .(season, season_type)][order(season, season_type)])

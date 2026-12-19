@@ -63,7 +63,6 @@ ggsave(file.path(OUT, "beat_the_odds.png"), p2, width = 9, height = 5, dpi = 150
 # ---- 3: late-trailing scatter ---------------------------------------------------------------
 # Values are adjusted for sample size (02_comebacks.R): a QB with few late snaps is pulled towards the
 # league average, because a handful of plays is mostly luck. Raw averages and ranks are kept alongside.
-MIN_DB <- 30
 rk <- fread(file.path(OUT, "qb_late_dropback_rankings.csv"))
 lt <- merge(rk[metric == "late_trailing_wpa_per_dropback", .(qb, qb_name, dropbacks, wpa = eb, wpa_raw = raw)],
             rk[metric == "late_trailing_qb_epa_per_dropback", .(qb, epa = eb, epa_raw = raw)], by = "qb")
